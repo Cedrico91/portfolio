@@ -1,26 +1,144 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ------------------------------------------------------------------
+   Design tokens
+   ------------------------------------------------------------------ */
+/* Charte « Bleu & blanc ». `@theme static` (et non `inline`) : les classes utilisent
+   var(--color-…), donc changer une valeur ici met tout le site à jour. */
+@theme static {
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-light: #38bdf8;
+  --color-primary-soft: #eff6ff;
+  --color-primary-cream: #f0f7ff;
+
+  --color-ink: #0b1f44;
+  --color-ink-deep: #071330;
+  --color-body: #5b6b82;
+  --color-body-alt: #64748b;
+  --color-faint: #94a3b8;
+
+  --color-line: #e2e8f0;
+  --color-line-soft: #edf2f7;
+  --color-line-faint: #f1f5f9;
+  --color-surface: #f7faff;
+  --color-surface-alt: #f4f8fd;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-nunito-src), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-montserrat-src), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-scroll-up: scroll-up 32s linear infinite;
+  --animate-chat-sequence: chat-sequence 16s ease-in-out infinite;
+  --animate-hub-pulse: hub-pulse 3s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.5s ease-out both;
+  --animate-slide-in-right: slide-in-right 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-slide-in-left: slide-in-left 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pop: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Couleurs décoratives hors Tailwind (dégradé du hero, scène 3D, flèche animée) */
+:root {
+  --hero-gradient: radial-gradient(55% 50% at 27% 70%, #7DD3FC 0%, rgba(56,189,248,0.85) 28%, rgba(56,189,248,0) 72%), linear-gradient(115deg, #071330 0%, #0B2A6B 32%, #1D4ED8 64%, #3B82F6 100%);
+  --accent-stop-1: #60A5FA;
+  --accent-stop-2: #3B82F6;
+  --accent-stop-3: #2563EB;
+  --scene-main: #3B82F6;
+  --scene-deep: #1E40AF;
+  --scene-metal: #E0F2FE;
+  --scene-sparkle: #BAE6FD;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+/* ------------------------------------------------------------------
+   Keyframes
+   ------------------------------------------------------------------ */
+@keyframes scroll-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+@keyframes chat-sequence {
+  0%, 14% { transform: translateY(0); }
+  18%, 32% { transform: translateY(-60px); }
+  36%, 50% { transform: translateY(-120px); }
+  54%, 68% { transform: translateY(-180px); }
+  72%, 86% { transform: translateY(-240px); }
+  90%, 100% { transform: translateY(0); }
+}
+
+@keyframes hub-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 20px color-mix(in srgb, var(--color-primary) 15%, transparent); }
+  50% { transform: scale(1.03); box-shadow: 0 0 40px color-mix(in srgb, var(--color-primary) 30%, transparent); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Lignes qui se dessinent en boucle (arbre des technologies, hub).
+   Les tracés animés portent pathLength="100". */
+@keyframes draw-line {
+  0% { stroke-dashoffset: 100; }
+  60%, 100% { stroke-dashoffset: 0; }
+}
+
+.draw-line {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: draw-line 2.5s ease-out infinite;
+}
+
+/* ------------------------------------------------------------------
+   Utilities
+   ------------------------------------------------------------------ */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.ghost-text {
+  user-select: none;
+  white-space: nowrap;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
