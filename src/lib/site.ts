@@ -12,7 +12,7 @@ export const site = {
   location: "Cotonou, Bénin", // À CONFIRMER
   url: "https://cedricadiko.vercel.app",
   // Code de vérification Google Search Console (méthode « Balise HTML » : la valeur de content="…")
-  googleVerification: "",
+  googleVerification: "sncj7sCEoU7civa5HZDf4cCd6tUho1_WqmqLi7JoPSg",
 
   title: "Solutions web d'exception + un suivi de projet incomparable",
   description:
