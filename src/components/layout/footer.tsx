@@ -8,7 +8,7 @@ const socials = [
   { href: site.socials.facebook, label: "Facebook", Icon: FacebookIcon },
   { href: site.socials.instagram, label: "Instagram", Icon: InstagramIcon },
   { href: site.socials.linkedin, label: "LinkedIn", Icon: LinkedinIcon },
-];
+].filter((s) => s.href);
 
 export function Footer() {
   const contacts = [

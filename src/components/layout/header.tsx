@@ -78,9 +78,11 @@ export function Header() {
             <a href={site.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="text-ink transition-colors hover:text-primary">
               <FacebookIcon />
             </a>
-            <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-ink transition-colors hover:text-primary">
-              <InstagramIcon />
-            </a>
+            {site.socials.instagram && (
+              <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-ink transition-colors hover:text-primary">
+                <InstagramIcon />
+              </a>
+            )}
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="text-ink transition-colors hover:text-primary">
               <WhatsappIcon />
             </a>

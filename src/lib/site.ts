@@ -6,11 +6,11 @@
 export const site = {
   // Logo texte : `start` en bleu nuit, `end` en bleu vif (« Goce » + « dev »)
   brand: { start: "Goce", end: "dev" },
-  fullName: "Prénom NOM", // À REMPLACER
-  firstName: "Prénom", // À REMPLACER
+  fullName: "Cédric ADIKO",
+  firstName: "Cédric",
   role: "Créateur de sites internet",
-  location: "Cotonou, Bénin", // À REMPLACER
-  url: "https://www.exemple.com", // À REMPLACER
+  location: "Cotonou, Bénin", // À CONFIRMER
+  url: "https://cedricadiko.vercel.app",
 
   title: "Solutions web d'exception + un suivi de projet incomparable",
   description:
@@ -23,9 +23,10 @@ export const site = {
   whatsappMessage: "Bonjour, j'ai un projet à discuter.",
 
   socials: {
-    facebook: "https://www.facebook.com/", // À REMPLACER
-    instagram: "https://www.instagram.com/", // À REMPLACER
-    linkedin: "https://www.linkedin.com/", // À REMPLACER
+    // Laisser une valeur vide ("") masque le bouton correspondant partout sur le site
+    facebook: "https://www.facebook.com/profile.php?id=100079205307909",
+    instagram: "", // À AJOUTER si tu as un compte Instagram
+    linkedin: "https://www.linkedin.com/in/c%C3%A9dric-adiko-a64706388/",
   },
   // Profil sur une plateforme freelance (ComeUp, Malt, Fiverr…). Laisser `href` vide pour masquer.
   marketplace: { label: "Mon profil ComeUp", href: "" },

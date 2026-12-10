@@ -25,7 +25,7 @@ function HeroDesktop() {
     { href: site.socials.instagram, label: "Instagram", Icon: InstagramIcon, highlight: false },
     { href: site.socials.linkedin, label: "LinkedIn", Icon: LinkedinIcon, highlight: true },
     { href: site.socials.facebook, label: "Facebook", Icon: FacebookIcon, highlight: false },
-  ];
+  ].filter((s) => s.href);
 
   return (
     <section className="mx-auto hidden w-full px-4 py-8 md:block md:px-6">
