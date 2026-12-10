@@ -43,14 +43,17 @@ export function jsonLdString(data: unknown) {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
-/** Fil d'Ariane (BreadcrumbList) d'une page de premier niveau */
-export function breadcrumbJsonLd(name: string, path: string) {
+/** Fil d'Ariane (BreadcrumbList) : Accueil › … › page */
+export function breadcrumbJsonLd(trail: { name: string; path: string }[]) {
+  const items = [{ name: "Accueil", path: "/" }, ...trail];
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Accueil", item: new URL("/", site.url).toString() },
-      { "@type": "ListItem", position: 2, name, item: new URL(path, site.url).toString() },
-    ],
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      item: new URL(it.path, site.url).toString(),
+    })),
   };
 }

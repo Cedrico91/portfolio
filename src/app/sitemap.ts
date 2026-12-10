@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { blogPosts, resources } from "@/lib/data";
+import { posts as blogPosts } from "@/content/blog";
+import { resources } from "@/lib/data";
 import { site } from "@/lib/site";
 
 /** Plan du site pour Google : https://<domaine>/sitemap.xml */
@@ -17,9 +18,16 @@ const routes: { path: string; priority: number; changeFrequency: "weekly" | "mon
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map(({ path, priority, changeFrequency }) => ({
+  const pages: MetadataRoute.Sitemap = routes.map(({ path, priority, changeFrequency }) => ({
     url: new URL(path, site.url).toString(),
     changeFrequency,
     priority,
   }));
+  const articles: MetadataRoute.Sitemap = blogPosts.map((post) => ({
+    url: new URL(`/blog/${post.slug}`, site.url).toString(),
+    lastModified: post.updated ?? post.date,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+  return [...pages, ...articles];
 }

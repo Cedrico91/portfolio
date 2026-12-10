@@ -4,7 +4,8 @@ import { ServiceCard } from "@/components/cards";
 import { ArrowButton, SectionHeader, TechLogo } from "@/components/ui/primitives";
 import { CountUp, Reveal } from "@/components/ui/motion";
 import { WhatsappIcon } from "@/components/ui/social-icons";
-import { blogPosts, services, techIconUrl, technologies } from "@/lib/data";
+import { services, techIconUrl, technologies } from "@/lib/data";
+import { formatDate, posts as blogPosts, readingTime } from "@/content/blog";
 import { site, whatsappLink } from "@/lib/site";
 
 /* ---------------- Services ---------------- */
@@ -156,7 +157,7 @@ export function BlogPreview() {
           {blogPosts.slice(0, 3).map((post) => (
             <Link key={post.slug} href={`/blog/${post.slug}`} className="group rounded-[24px] border border-line bg-white p-7 transition-all hover:-translate-y-1 hover:shadow-xl">
               <p className="text-[12px] font-semibold uppercase tracking-wider text-faint">
-                {post.date} · {post.readingTime}
+                {formatDate(post.date)} · {readingTime(post.body)}
               </p>
               <h3 className="mt-3 font-heading text-xl font-bold text-ink group-hover:text-primary">{post.title}</h3>
               <p className="mt-3 text-[14.5px] leading-relaxed text-body">{post.excerpt}</p>

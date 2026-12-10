@@ -215,17 +215,9 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [];
 
 /* ------------------------------------------------------------------
-   Articles de blog — vide pour l'instant (section masquée sur l'accueil)
+   Articles de blog
    ------------------------------------------------------------------ */
-export type BlogPost = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  readingTime: string;
-};
-
-export const blogPosts: BlogPost[] = [];
+// Les articles du blog sont dans src/content/blog (un fichier par article).
 
 /* ------------------------------------------------------------------
    Ressources (formations & outils partagés)

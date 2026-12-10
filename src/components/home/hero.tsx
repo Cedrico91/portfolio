@@ -246,12 +246,12 @@ function HeroMobile() {
           <svg aria-hidden viewBox="0 0 24 24" className="absolute -bottom-[6cqw] -right-[5cqw] w-[5cqw] text-primary drop-shadow">
             <path d="M3 2l18 8-7.5 2.5L11 20 3 2Z" fill="currentColor" />
           </svg>
-          <p role="heading" aria-level={1} className="text-left font-heading text-[7.2cqw] font-extrabold leading-tight">
+          <h1 className="text-left font-heading text-[7.2cqw] font-extrabold leading-tight">
             <span className="text-ink">Créateur De</span>
             <br />
             <span className="text-ink">Sites </span>
             <span className="text-primary">Internet</span>
-          </p>
+          </h1>
         </div>
 
         {/* Logos tech en éventail derrière la photo */}
