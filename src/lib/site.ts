@@ -11,6 +11,8 @@ export const site = {
   role: "Créateur de sites internet",
   location: "Cotonou, Bénin", // À CONFIRMER
   url: "https://cedricadiko.vercel.app",
+  // Code de vérification Google Search Console (méthode « Balise HTML » : la valeur de content="…")
+  googleVerification: "",
 
   title: "Solutions web d'exception + un suivi de projet incomparable",
   description:

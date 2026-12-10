@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { ContactWizard } from "@/components/contact-wizard";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Démarrer un projet — Demandez votre devis gratuit",
   description: "Décrivez votre projet en quelques étapes et recevez un devis gratuit sous 24 heures.",
 };

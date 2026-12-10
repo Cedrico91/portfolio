@@ -7,6 +7,7 @@ import { Reveal } from "@/components/ui/motion";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/a-propos" },
   title: "À propos",
   description: `${site.fullName}, ${site.role.toLowerCase()} basé à ${site.location}.`,
 };

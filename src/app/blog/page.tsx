@@ -5,6 +5,7 @@ import { PageHero } from "@/components/ui/primitives";
 import { blogPosts } from "@/lib/data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/blog" },
   title: "Blog — Ressources, tutoriels et conseils pour votre business digital",
   description: "Ressources, tutoriels et conseils d'expert pour propulser votre business digital au niveau supérieur.",
 };

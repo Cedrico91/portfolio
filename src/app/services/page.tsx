@@ -4,8 +4,9 @@ import { FinalCta } from "@/components/home/sections";
 import { PageHero } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services" },
   title: "Services — Création de sites web, applications et solutions digitales",
-  description: "Sites vitrines, boutiques en ligne, applications web, landing pages, plateformes de formation et maintenance.",
+  description: "Création de sites vitrines, boutiques en ligne, applications web, landing pages et plateformes de formation à Cotonou et partout au Bénin. Maintenance incluse.",
 };
 
 export default function ServicesPage() {
