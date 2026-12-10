@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Float, Lightformer, RoundedBox, Sparkles } from "@react-three/drei";
+import { Environment, Float, Lightformer, PerformanceMonitor, RoundedBox, Sparkles } from "@react-three/drei";
 import type { Group } from "three";
 
 /**
@@ -65,7 +65,7 @@ function Halo({ animate, palette }: { animate: boolean; palette: Palette }) {
   return (
     <group ref={ref} position={[-0.5, 1.6, -2.5]} rotation={[0.25, -0.2, 0]}>
       <mesh>
-        <torusGeometry args={[1.35, 0.07, 32, 160]} />
+        <torusGeometry args={[1.35, 0.07, 16, 96]} />
         <meshStandardMaterial color={palette.metal} metalness={0.9} roughness={0.15} />
       </mesh>
     </group>
@@ -79,8 +79,8 @@ function Shapes({ animate, palette }: { animate: boolean; palette: Palette }) {
       {/* Nœud bleu brillant, au-dessus de l'épaule droite */}
       <Float speed={1.6 * speed} rotationIntensity={1.2 * speed} floatIntensity={1.4 * speed} position={[1.5, 2.1, -0.8]}>
         <mesh scale={0.32}>
-          <torusKnotGeometry args={[1, 0.32, 200, 32]} />
-          <meshPhysicalMaterial color={palette.main} metalness={0.3} roughness={0.12} clearcoat={1} clearcoatRoughness={0.1} />
+          <torusKnotGeometry args={[1, 0.32, 128, 16]} />
+          <meshStandardMaterial color={palette.main} metalness={0.35} roughness={0.15} />
         </mesh>
       </Float>
 
@@ -88,21 +88,21 @@ function Shapes({ animate, palette }: { animate: boolean; palette: Palette }) {
       <Float speed={1.2 * speed} rotationIntensity={1.5 * speed} floatIntensity={1.2 * speed} position={[2.1, -0.4, -0.6]}>
         <mesh scale={0.42}>
           <icosahedronGeometry args={[1, 0]} />
-          <meshPhysicalMaterial color="#ffffff" metalness={0.1} roughness={0.08} clearcoat={1} iridescence={0.6} iridescenceIOR={1.3} />
+          <meshStandardMaterial color="#ffffff" metalness={0.15} roughness={0.1} />
         </mesh>
       </Float>
 
       {/* Cube arrondi bleu nuit, à gauche du buste */}
       <Float speed={1.4 * speed} rotationIntensity={1.6 * speed} floatIntensity={1.3 * speed} position={[-2.9, -1.2, -0.4]}>
-        <RoundedBox args={[1, 1, 1]} radius={0.22} smoothness={6} scale={0.5} rotation={[0.5, 0.6, 0]}>
-          <meshPhysicalMaterial color={palette.deep} metalness={0.25} roughness={0.15} clearcoat={1} clearcoatRoughness={0.08} />
+        <RoundedBox args={[1, 1, 1]} radius={0.22} smoothness={4} scale={0.5} rotation={[0.5, 0.6, 0]}>
+          <meshStandardMaterial color={palette.deep} metalness={0.3} roughness={0.15} />
         </RoundedBox>
       </Float>
 
       {/* Sphère argentée, en haut à gauche de la tête */}
       <Float speed={2 * speed} rotationIntensity={0} floatIntensity={1.8 * speed} position={[-2.1, 2.3, -1.2]}>
         <mesh scale={0.22}>
-          <sphereGeometry args={[1, 48, 48]} />
+          <sphereGeometry args={[1, 32, 32]} />
           <meshStandardMaterial color={palette.metal} metalness={1} roughness={0.12} />
         </mesh>
       </Float>
@@ -110,16 +110,16 @@ function Shapes({ animate, palette }: { animate: boolean; palette: Palette }) {
       {/* Petit anneau blanc, en bas à droite */}
       <Float speed={1.8 * speed} rotationIntensity={2 * speed} floatIntensity={1.5 * speed} position={[1.1, -2.3, 0.2]}>
         <mesh scale={0.26} rotation={[1, 0.3, 0]}>
-          <torusGeometry args={[1, 0.38, 32, 64]} />
-          <meshPhysicalMaterial color="#ffffff" roughness={0.1} clearcoat={1} />
+          <torusGeometry args={[1, 0.38, 16, 48]} />
+          <meshStandardMaterial color="#ffffff" roughness={0.12} />
         </mesh>
       </Float>
 
       {/* Petite sphère bleue, côté gauche */}
       <Float speed={2.2 * speed} rotationIntensity={0} floatIntensity={2 * speed} position={[-1.3, -2.5, 0.6]}>
         <mesh scale={0.14}>
-          <sphereGeometry args={[1, 32, 32]} />
-          <meshPhysicalMaterial color={palette.main} roughness={0.1} clearcoat={1} />
+          <sphereGeometry args={[1, 24, 24]} />
+          <meshStandardMaterial color={palette.main} roughness={0.12} />
         </mesh>
       </Float>
     </>
@@ -133,6 +133,8 @@ export default function HeroScene() {
   const [palette] = useState(readPalette);
   const [visible, setVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
+  // Résolution adaptative : baisse automatiquement si l'ordinateur n'arrive pas à suivre
+  const [dpr, setDpr] = useState(1.5);
 
   // Respecte « réduire les animations » du système
   useEffect(() => {
@@ -158,16 +160,17 @@ export default function HeroScene() {
     <div ref={wrapper} className="h-full w-full">
       <Canvas
         camera={{ position: [0, 0, 10], fov: 35 }}
-        dpr={[1, 1.75]}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        dpr={dpr}
+        gl={{ antialias: dpr > 1, alpha: true, powerPreference: "high-performance" }}
         frameloop={!visible ? "never" : animate ? "always" : "demand"}
       >
+        <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(1.5)} flipflops={3} onFallback={() => setDpr(1)} />
         <ambientLight intensity={0.6} />
         <directionalLight position={[-4, 5, 6]} intensity={1.6} />
         <pointLight position={[3, -2, 4]} intensity={30} color={palette.metal} />
 
         {/* Reflets générés localement (aucun fichier HDR téléchargé) */}
-        <Environment resolution={256}>
+        <Environment resolution={128} frames={1}>
           <Lightformer form="rect" intensity={3} color="#ffffff" position={[0, 5, -6]} scale={[10, 4, 1]} />
           <Lightformer form="rect" intensity={2.5} color={palette.main} position={[-6, 0, 2]} rotation-y={Math.PI / 2} scale={[6, 6, 1]} />
           <Lightformer form="rect" intensity={2} color={palette.metal} position={[6, -2, 2]} rotation-y={-Math.PI / 2} scale={[6, 4, 1]} />
@@ -177,7 +180,7 @@ export default function HeroScene() {
         <Parallax pointer={pointer}>
           <Halo animate={animate} palette={palette} />
           <Shapes animate={animate} palette={palette} />
-          {animate && <Sparkles count={40} scale={[10, 6, 3]} size={2.5} speed={0.3} opacity={0.7} color={palette.sparkle} />}
+          {animate && <Sparkles count={24} scale={[10, 6, 3]} size={2.5} speed={0.3} opacity={0.7} color={palette.sparkle} />}
         </Parallax>
       </Canvas>
     </div>

@@ -83,9 +83,10 @@ body {
   90%, 100% { transform: translateY(0); }
 }
 
+/* Uniquement transform : animé par la carte graphique, sans redessiner la page */
 @keyframes hub-pulse {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 20px color-mix(in srgb, var(--color-primary) 15%, transparent); }
-  50% { transform: scale(1.03); box-shadow: 0 0 40px color-mix(in srgb, var(--color-primary) 30%, transparent); }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
 }
 
 @keyframes fade-in {

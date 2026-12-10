@@ -8,6 +8,12 @@ import { techIconUrl, testimonials } from "@/lib/data";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+/**
+ * Même règle de taille pour les photos mobile et desktop : le navigateur choisit
+ * le même fichier pour les deux et ne télécharge la photo qu'une seule fois.
+ */
+const HERO_PHOTO_SIZES = "(max-width: 767px) 80vw, (max-width: 1240px) 78vw, 960px";
+
 export function Hero() {
   return (
     <>
@@ -48,7 +54,7 @@ function HeroDesktop() {
             alt={`${site.fullName}, ${site.role.toLowerCase()}`}
             fill
             preload
-            sizes="(max-width: 1240px) 78vw, 960px"
+            sizes={HERO_PHOTO_SIZES}
             className="object-contain object-bottom"
           />
         </div>
@@ -268,7 +274,7 @@ function HeroMobile() {
             alt={`${site.fullName}, ${site.role.toLowerCase()}`}
             fill
             preload
-            sizes="80vw"
+            sizes={HERO_PHOTO_SIZES}
             className="object-contain object-bottom"
           />
         </div>
