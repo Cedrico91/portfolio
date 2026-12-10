@@ -7,7 +7,7 @@ import { ContractStepper } from "./contract-stepper";
 
 export function Solution() {
   return (
-    <section className="overflow-hidden bg-white py-14">
+    <section id="solution" className="scroll-mt-24 overflow-hidden bg-white py-14">
       <Reveal className="mb-20 px-6 text-center">
         <DotBadge className="mb-6">La solution</DotBadge>
         <h2 className="font-heading text-[32px] font-extrabold leading-tight text-ink-deep md:text-[42px] lg:text-[48px]">
