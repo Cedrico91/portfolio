@@ -7,6 +7,8 @@ export const post: Post = {
     "Site vitrine, e-commerce ou application web : découvrez les différences, à qui chaque solution s'adresse et comment choisir la bonne pour votre activité.",
   excerpt:
     "Trois solutions, trois besoins différents. Voici comment savoir laquelle correspond vraiment à votre activité, sans payer pour des fonctionnalités inutiles.",
+  summary:
+    "Choisissez un site vitrine pour présenter votre activité et être contacté (2 à 4 semaines), une boutique en ligne pour vendre avec paiement Mobile Money ou carte (4 à 8 semaines), et une application web pour offrir un service sur mesure avec des comptes utilisateurs (4 à 8 semaines et plus). Avec un petit budget, une landing page (1 à 2 semaines) permet de démarrer, puis d'évoluer vers un site plus complet.",
   date: "2026-12-10",
   body: `
 Vous voulez être présent en ligne, mais vous hésitez entre un **site vitrine**, une **boutique en ligne** et une **application web** ? La bonne réponse dépend d'une seule question : *que doit faire votre visiteur une fois sur votre site ?* S'informer et vous contacter, acheter, ou utiliser un service. Dans cet article, je vous explique les différences simplement, pour que vous investissiez dans ce dont vous avez réellement besoin.

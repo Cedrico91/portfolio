@@ -15,6 +15,8 @@ export type Post = {
   description: string;
   /** Résumé affiché sur la carte de l'article */
   excerpt: string;
+  /** « En bref » : réponse directe et autonome à la question de l'article (2 à 3 phrases) */
+  summary?: string;
   /** Date de publication, format AAAA-MM-JJ */
   date: string;
   /** Date de dernière mise à jour, format AAAA-MM-JJ (facultatif) */

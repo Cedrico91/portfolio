@@ -7,6 +7,8 @@ export const post: Post = {
     "Du premier échange à la mise en ligne : les 7 étapes de la création de votre site internet, les délais à prévoir et ce que l'on attend de vous.",
   excerpt:
     "Vous vous demandez comment se passe concrètement la création d'un site ? Voici les 7 étapes, du premier échange gratuit à la mise en ligne, sans jargon.",
+  summary:
+    "La création d'un site internet se déroule en 7 étapes : le premier échange (gratuit), le devis détaillé, le contrat et l'acompte, la maquette, le développement, les tests et la mise en ligne, puis la formation et le suivi. Comptez en moyenne 1 à 2 semaines pour une landing page, 2 à 4 semaines pour un site vitrine et 4 à 8 semaines pour une boutique ou une application web, à partir de la validation du devis.",
   date: "2026-12-10",
   body: `
 Faire créer son site internet peut sembler compliqué quand on ne l'a jamais fait : combien de temps cela prend-il ? Que faut-il préparer ? Quand paie-t-on ? Voici, étape par étape, comment se déroule un projet avec moi, du premier échange à la mise en ligne. L'objectif : que vous sachiez **à tout moment où en est votre projet**, sans mauvaise surprise.

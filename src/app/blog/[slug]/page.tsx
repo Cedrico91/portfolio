@@ -48,6 +48,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
     "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
+    ...(post.summary ? { abstract: post.summary } : {}),
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
     inLanguage: "fr",
@@ -98,6 +99,14 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
         </header>
 
         <div className="mx-auto max-w-[760px] px-6 pb-16">
+          {post.summary && (
+            <aside aria-labelledby="en-bref" className="mb-8 rounded-[20px] border-l-4 border-primary bg-primary-soft p-6">
+              <p id="en-bref" className="font-heading text-sm font-bold uppercase tracking-wider text-primary">
+                En bref
+              </p>
+              <p className="mt-2 text-[16px] leading-relaxed text-ink">{post.summary}</p>
+            </aside>
+          )}
           {headings.length > 2 && (
             <nav aria-label="Sommaire" className="mb-10 rounded-[20px] border border-line bg-surface p-6">
               <p className="font-heading text-sm font-bold uppercase tracking-wider text-ink">Sommaire</p>

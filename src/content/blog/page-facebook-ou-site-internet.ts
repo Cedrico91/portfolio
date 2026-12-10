@@ -7,6 +7,8 @@ export const post: Post = {
     "Une page Facebook suffit-elle pour votre entreprise ? Les limites des réseaux sociaux, ce qu'apporte un site internet et comment les faire travailler ensemble.",
   excerpt:
     "Votre page Facebook vous apporte déjà des clients ? Tant mieux. Voici pourquoi un site internet reste indispensable, et comment les deux se complètent.",
+  summary:
+    "Une page Facebook ne suffit pas : vous n'en êtes pas propriétaire, vos publications disparaissent vite et Google vous trouve mal. La bonne stratégie consiste à utiliser les deux : les réseaux sociaux attirent l'attention, et le site internet présente vos offres et transforme les visiteurs en clients. Un site vitrine simple, avec un bouton WhatsApp et un formulaire de contact, suffit souvent pour commencer.",
   date: "2026-12-10",
   body: `
 Beaucoup d'entrepreneurs se disent : « J'ai déjà une page Facebook et un compte WhatsApp Business, pourquoi aurais-je besoin d'un site internet ? » La question est légitime. Les réseaux sociaux sont excellents pour **créer du lien** avec vos clients. Mais ils ont des limites importantes, qu'un site internet vient combler. La bonne stratégie n'est pas de choisir l'un ou l'autre : c'est d'**utiliser les deux ensemble**.
