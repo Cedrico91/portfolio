@@ -18,8 +18,8 @@ export const site = {
   mission: "Transformer vos idées en solutions digitales (sites, applications) qui convertissent.",
 
   email: "adikocedric62@gmail.com",
-  phone: "+229 01 91 00 69 93",
-  whatsapp: "2290191006993", // numéro international sans « + » ni espaces
+  phone: "+229 01 91 11 79 35",
+  whatsapp: "2290191117935", // numéro international sans « + » ni espaces
   whatsappMessage: "Bonjour, j'ai un projet à discuter.",
 
   socials: {
