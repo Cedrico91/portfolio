@@ -5,12 +5,14 @@ import { FinalCta, Stats, Technologies } from "@/components/home/sections";
 import { ArrowButton, DotBadge } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/motion";
 import { site } from "@/lib/site";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/a-propos" },
-  title: "À propos",
-  description: `${site.fullName}, ${site.role.toLowerCase()} basé à ${site.location}.`,
-};
+export const metadata: Metadata = pageMetadata({
+  title: "À propos : développeur web à Cotonou",
+  description: `Je suis ${site.fullName}, développeur web freelance à Cotonou. Découvrez ma façon de travailler : transparence, suivi en temps réel et espace client dédié.`,
+  path: "/a-propos",
+});
 
 const values = [
   { icon: Eye, title: "Transparence", text: "Vous voyez l'avancement de votre projet en temps réel, à chaque étape." },
@@ -30,6 +32,7 @@ const process = [
 export default function AboutPage() {
   return (
     <>
+      <BreadcrumbJsonLd name="À propos" path="/a-propos" />
       <section className="bg-white py-12 md:py-20">
         <div className="mx-auto grid max-w-[1200px] items-center gap-14 px-6 md:px-12 lg:grid-cols-2">
           <Reveal>

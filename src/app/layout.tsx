@@ -5,6 +5,8 @@ import { CookieBanner } from "@/components/consent/cookie-banner";
 import { FloatingChat } from "@/components/layout/floating-chat";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { services } from "@/lib/data";
+import { jsonLdString } from "@/lib/seo";
 import { brandName, site } from "@/lib/site";
 import "./globals.css";
 
@@ -28,7 +30,7 @@ export const metadata: Metadata = {
     default: `Création de sites internet à Cotonou | ${site.fullName}`,
     template: `%s | ${site.fullName}`,
   },
-  description: `${site.fullName}, développeur web freelance à ${site.location} : sites vitrines, boutiques en ligne et applications web sur mesure, avec un espace client pour suivre votre projet.`,
+  description: `Développeur web freelance à Cotonou, je crée vos sites vitrines, boutiques en ligne et applications web, avec un espace client pour suivre votre projet.`,
   applicationName: brandName,
   keywords: [
     "création site internet Cotonou",
@@ -74,7 +76,8 @@ const jsonLd = {
       jobTitle: "Développeur web freelance",
       url: site.url,
       image: new URL(site.photos.desktop, site.url).toString(),
-      email: `mailto:${site.email}`,
+      email: site.email,
+      knowsLanguage: "fr",
       telephone: site.phone,
       address: { "@type": "PostalAddress", addressLocality: "Cotonou", addressCountry: "BJ" },
       sameAs: Object.values(site.socials).filter(Boolean),
@@ -92,6 +95,14 @@ const jsonLd = {
       address: { "@type": "PostalAddress", addressLocality: "Cotonou", addressCountry: "BJ" },
       areaServed: [{ "@type": "Country", name: "Bénin" }, "Afrique de l'Ouest"],
       founder: { "@id": `${site.url}/#person` },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Services de création web",
+        itemListElement: services.map((s) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: s.title, description: s.description, url: `${site.url}/services` },
+        })),
+      },
       sameAs: Object.values(site.socials).filter(Boolean),
     },
     {
@@ -114,7 +125,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr" className={`${nunito.variable} ${montserrat.variable}`}>
       <body className="flex min-h-screen flex-col bg-white">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
         {/* Sans JavaScript, les blocs animés restent visibles */}
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>

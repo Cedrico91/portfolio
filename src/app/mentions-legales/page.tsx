@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 import { brandName, site } from "@/lib/site";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Mentions légales", alternates: { canonical: "/mentions-legales" } };
+export const metadata: Metadata = pageMetadata({
+  title: "Mentions légales",
+  description: `Mentions légales du site de ${site.fullName}, développeur web freelance à Cotonou : éditeur du site, hébergement et propriété intellectuelle.`,
+  path: "/mentions-legales",
+});
 
 export default function LegalNoticePage() {
   return (
     <LegalPage title="Mentions" accent="légales" intro="Informations relatives à l'éditeur et à l'hébergement du site.">
+      <BreadcrumbJsonLd name="Mentions légales" path="/mentions-legales" />
       <div>
         <h2>Éditeur du site</h2>
         <p>

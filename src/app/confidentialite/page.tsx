@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 import { site } from "@/lib/site";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Politique de confidentialité", alternates: { canonical: "/confidentialite" } };
+export const metadata: Metadata = pageMetadata({
+  title: "Politique de confidentialité",
+  description: `Comment le site de ${site.fullName} collecte, utilise et protège vos données personnelles, et comment gérer vos préférences de cookies.`,
+  path: "/confidentialite",
+});
 
 export default function PrivacyPage() {
   return (
     <LegalPage title="Politique de" accent="confidentialité" intro="Comment vos données personnelles sont collectées et utilisées.">
+      <BreadcrumbJsonLd name="Confidentialité" path="/confidentialite" />
       <div>
         <h2>Données collectées</h2>
         <p>

@@ -3,16 +3,21 @@ import { EmptyState } from "@/components/resources-browser";
 import { FinalCta } from "@/components/home/sections";
 import { PageHero } from "@/components/ui/primitives";
 import { blogPosts } from "@/lib/data";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb";
+import { pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/blog" },
-  title: "Blog — Ressources, tutoriels et conseils pour votre business digital",
-  description: "Ressources, tutoriels et conseils d'expert pour propulser votre business digital au niveau supérieur.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Blog : conseils pour votre site internet",
+  description: `Tutoriels et conseils pour créer, améliorer et faire connaître votre site internet ou votre boutique en ligne, par ${site.fullName}.`,
+  path: "/blog",
+  noindex: blogPosts.length === 0,
+});
 
 export default function BlogPage() {
   return (
     <>
+      <BreadcrumbJsonLd name="Blog" path="/blog" />
       <PageHero
         badge="Blog"
         title="Le"
