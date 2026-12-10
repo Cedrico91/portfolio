@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Briefcase, Mail, Phone } from "lucide-react";
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from "@/components/ui/social-icons";
+import { CookieSettingsButton } from "@/components/consent/cookie-banner";
 import { brandName, footerLinks, site } from "@/lib/site";
 
 const socials = [
@@ -87,13 +88,14 @@ export function Footer() {
           <p className="text-sm text-gray-500">
             © {site.copyrightYear} <span className="font-semibold text-primary">{brandName} — Tous droits réservés.</span>
           </p>
-          <div className="flex gap-8">
+          <div className="flex flex-wrap justify-center gap-x-8 gap-y-2">
             <Link href="/mentions-legales" className="text-sm text-gray-500 transition-colors hover:text-primary">
               Mentions légales
             </Link>
             <Link href="/confidentialite" className="text-sm text-gray-500 transition-colors hover:text-primary">
               Confidentialité
             </Link>
+            <CookieSettingsButton className="text-sm text-gray-500 transition-colors hover:text-primary" />
           </div>
         </div>
       </div>

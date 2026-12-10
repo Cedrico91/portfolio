@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat, Nunito } from "next/font/google";
+import { Analytics } from "@/components/consent/analytics";
+import { CookieBanner } from "@/components/consent/cookie-banner";
 import { FloatingChat } from "@/components/layout/floating-chat";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
@@ -54,6 +56,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-grow pt-24">{children}</main>
         <Footer />
         <FloatingChat />
+        <CookieBanner />
+        <Analytics />
       </body>
     </html>
   );

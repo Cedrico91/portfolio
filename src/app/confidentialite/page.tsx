@@ -22,8 +22,17 @@ export default function PrivacyPage() {
         </p>
       </div>
       <div>
-        <h2>Cookies</h2>
-        <p>Ce site n&apos;utilise pas de cookies publicitaires ni de traceurs tiers.</p>
+        <h2>Cookies et mesure d&apos;audience</h2>
+        <p>
+          Avec votre accord, ce site utilise Google Analytics pour mesurer sa fréquentation : pages consultées, durée de visite,
+          type d&apos;appareil et pays d&apos;origine. Ces statistiques sont anonymes et servent uniquement à améliorer le site.
+        </p>
+        <p>
+          Aucun cookie de mesure n&apos;est déposé tant que vous n&apos;avez pas cliqué sur « Accepter ». Si vous refusez, le site
+          fonctionne normalement. Votre choix est conservé dans votre navigateur ; vous pouvez le modifier à tout moment avec le
+          lien « Gérer les cookies » en bas de chaque page.
+        </p>
+        <p>Ce site n&apos;utilise aucun cookie publicitaire.</p>
       </div>
       <div>
         <h2>Vos droits</h2>
